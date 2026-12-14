@@ -291,20 +291,14 @@ function startSpel() {
   toonScherm(null);
 }
 
-// ---------------------------------------------------------------------------
-// OPDRACHT C: PAUZEFUNCTIE
-// Het pauzescherm staat al in index.html en toonScherm('pauze') laat het zien.
-// Tip: draw() werkt het spel alleen bij als toestand === 'spelen'. In een
-// andere toestand, zoals 'pauze', staat alles dus vanzelf stil.
-// ---------------------------------------------------------------------------
-
 function pauzeer() {
-  // TODO stap 3: zet de toestand op 'pauze' en laat het pauzescherm zien.
+  toestand = 'pauze' ;
+  toonScherm = 'pauze'
 }
 
 function gaVerder() {
-  // TODO stap 3: zet de toestand terug op 'spelen' en verberg alle schermen
-  // (tip: toonScherm(null)).
+toestand = 'spelen' ;
+toonScherm = (null)
 }
 
 function huidigeScore() {
@@ -519,23 +513,21 @@ function tekenPalm(palm) {
 // 6. BESTURING
 // ---------------------------------------------------------------------------
 
-// p5.js roept keyPressed() aan als er een toets wordt ingedrukt.
-// TODO opdracht C, stap 4: P tijdens het spelen roept pauzeer() aan, en in de
-// toestand 'pauze' roepen P en spatie gaVerder() aan. Let op: zonder eigen
-// stukje voor 'pauze' komt de pauze in het else-deel terecht, en daar start
-// spatie een NIEUW spel.
 function keyPressed() {
   if (toestand === 'spelen') {
     if (key === ' ' || keyCode === UP_ARROW || key === 'w') springen();
     if (keyCode === LEFT_ARROW || key === 'a') wisselBaan(-1);
     if (keyCode === RIGHT_ARROW || key === 'd') wisselBaan(1);
+    if (key === 'p') pauzeer();                        // spelen + P → pauze
+  } else if (toestand === 'pauze') {
+    if (key === 'p' || key === ' ') gaVerder();        // pauze + P of spatie → verder
   } else {
     if (key === '1') kiesMoeilijkheid('makkelijk');
     if (key === '2') kiesMoeilijkheid('normaal');
     if (key === '3') kiesMoeilijkheid('moeilijk');
     if (key === ' ' || keyCode === ENTER) startSpel();
   }
-  return false;  // voorkomt dat de pagina gaat scrollen door spatie of pijltjes
+  return false;
 }
 
 // Aanraken op een telefoon: vegen naar links/rechts = baan wisselen, tikken = springen.
