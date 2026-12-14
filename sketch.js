@@ -293,12 +293,12 @@ function startSpel() {
 
 function pauzeer() {
   toestand = 'pauze' ;
-  toonScherm = 'pauze'
+  toonScherm('pauze');
 }
 
 function gaVerder() {
 toestand = 'spelen' ;
-toonScherm = (null)
+toonScherm(null);
 }
 
 function huidigeScore() {
