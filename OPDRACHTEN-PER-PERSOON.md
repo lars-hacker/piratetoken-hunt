@@ -197,6 +197,8 @@ Roep `tekenSchip();` aan in `tekenen()`, direct na `tekenStrandEnZee();`.
 
 Het spel kent nu drie **toestanden**: `'start'`, `'spelen'` en `'gameover'`. Jij voegt een vierde toe: `'pauze'`. Handig om te weten: in `draw()` wordt het spel alleen bijgewerkt als `toestand === 'spelen'`. In de toestand `'pauze'` staat alles dus vanzelf stil.
 
+> **Al gedaan (met hulp van AI, vermeld dit in je logboek):** stap 1 (het pauzescherm in `index.html`) en stap 2 (de regel in `toonScherm()`). In `sketch.js` staan lege functies `pauzeer()` en `gaVerder()` en `TODO`-opmerkingen op de plekken waar jij stap 3, 4 en 5 schrijft. Die drie stappen zijn jouw eigen werk.
+
 ### Stap 1: het pauzescherm in HTML
 Zet in `index.html`, onder het game-over-scherm (na de `</div>` van `id="gameover"`):
 ```html

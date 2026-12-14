@@ -291,6 +291,22 @@ function startSpel() {
   toonScherm(null);
 }
 
+// ---------------------------------------------------------------------------
+// OPDRACHT C: PAUZEFUNCTIE
+// Het pauzescherm staat al in index.html en toonScherm('pauze') laat het zien.
+// Tip: draw() werkt het spel alleen bij als toestand === 'spelen'. In een
+// andere toestand, zoals 'pauze', staat alles dus vanzelf stil.
+// ---------------------------------------------------------------------------
+
+function pauzeer() {
+  // TODO stap 3: zet de toestand op 'pauze' en laat het pauzescherm zien.
+}
+
+function gaVerder() {
+  // TODO stap 3: zet de toestand terug op 'spelen' en verberg alle schermen
+  // (tip: toonScherm(null)).
+}
+
 function huidigeScore() {
   return floor(afstand / AFSTAND_PER_PUNT);
 }
@@ -504,6 +520,10 @@ function tekenPalm(palm) {
 // ---------------------------------------------------------------------------
 
 // p5.js roept keyPressed() aan als er een toets wordt ingedrukt.
+// TODO opdracht C, stap 4: P tijdens het spelen roept pauzeer() aan, en in de
+// toestand 'pauze' roepen P en spatie gaVerder() aan. Let op: zonder eigen
+// stukje voor 'pauze' komt de pauze in het else-deel terecht, en daar start
+// spatie een NIEUW spel.
 function keyPressed() {
   if (toestand === 'spelen') {
     if (key === ' ' || keyCode === UP_ARROW || key === 'w') springen();
@@ -545,6 +565,9 @@ function koppelAanraken(element) {
 // ---------------------------------------------------------------------------
 
 function koppelKnoppen() {
+  // TODO opdracht C, stap 5: laat de knop met id 'verder-knop' bij een klik
+  // gaVerder() aanroepen (vergeet blur() niet, zie de knoppen hieronder).
+
   for (const knop of document.querySelectorAll('.moeilijkheid-knop')) {
     knop.addEventListener('click', function () {
       kiesMoeilijkheid(knop.dataset.moeilijkheid);
@@ -578,6 +601,7 @@ function kiesMoeilijkheid(naam) {
 function toonScherm(id) {
   document.getElementById('beginscherm').classList.toggle('verborgen', id !== 'beginscherm');
   document.getElementById('gameover').classList.toggle('verborgen', id !== 'gameover');
+  document.getElementById('pauze').classList.toggle('verborgen', id !== 'pauze');
   document.getElementById('hud').classList.toggle('verborgen', id !== null);
 }
 
