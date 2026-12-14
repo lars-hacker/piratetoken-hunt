@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css?v=2">
     <!-- p5.js: de bibliotheek die het tekenen in 3D makkelijk maakt (versie 1.9.4). -->
     <script src="lib/p5.min.js"></script>
-    <script src="sketch.js?v=2"></script>
+    <script src="sketch.js?v=3"></script>
 </head>
 
 <body>
@@ -76,6 +76,15 @@
             <p class="moeilijkheid-info"></p>
             <button class="start-knop" data-actie="start">OPNIEUW</button>
             <p class="klein">of druk op <b>spatie</b></p>
+        </div>
+    </div>
+
+    <!-- Pauzescherm (opdracht C). Verborgen tot pauzeer() het laat zien. -->
+    <div id="pauze" class="scherm verborgen">
+        <div class="kaart">
+            <h1 class="titel">PAUZE</h1>
+            <p>Druk op <kbd>P</kbd> of <kbd>spatie</kbd> om verder te gaan.</p>
+            <button id="verder-knop" class="start-knop">VERDER</button>
         </div>
     </div>
 </body>
